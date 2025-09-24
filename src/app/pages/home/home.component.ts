@@ -127,9 +127,9 @@ export class HomeComponent implements OnInit {
       title: 'Contacto',
       subtitle: 'Escríbeme y te responderé a la brevedad posible.',
       channels: [
-        { label: 'Tel: +1 809-902-8301', href: 'tel:+18099028301' },
-        { label: 'Email: jr.devsoft@gmail.com', href: 'mailto:jr.devsoft@gmail.com' },
-        { label: 'Web: www.jr-portfolio.com', href: 'https://www.jr-portfolio.com' },
+        { label: 'Tel: +1 809-902-8301' },
+        { label: 'Email: jr.devsoft@gmail.com' },
+        { label1: 'PDF:', label2: 'JR Portafolio', href: 'assets/pdf/Portfolio-JRdevsoft.pdf' },
       ] as Link[],
     },
   };

@@ -178,8 +178,10 @@
         <ion-col size="12" sizeMd="6">
           <div class="card">
             <h4 class="h2">Vías de contacto</h4>
+            <h4 style="color: rgb(29, 29, 243);" class="h4">Para descargar mi portafolio solo haz clic en PDF</h4>
             <a class="contact-line" *ngFor="let c of portfolio.contact.channels" [href]="c.href">
               {{ c.label }}
+              <b style="color: red;">{{ c.label1 }}</b> {{ c.label2 }}
             </a>
           </div>
         </ion-col>
