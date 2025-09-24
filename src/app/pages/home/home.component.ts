@@ -102,7 +102,7 @@ export class HomeComponent implements OnInit {
           centraliza, organiza y automatiza el proceso de recibir, atender y hacer seguimiento
            a las solicitudes de servicios o información de los usuarios`,
            img: 'assets/img/gse.png',
-          web: 'https://sge-app.vercel.app/', href: 'https://sge-app.vercel.app/' },
+          web: 'https://requestsgse.up.railway.app/', href: 'https://requestsgse.up.railway.app/' },
 
         { title: 'Tourism Help',
           desc: ` Es una aplicación móvil que enriquece la experiencia del viajero al
@@ -112,14 +112,14 @@ export class HomeComponent implements OnInit {
           de un lugar especifico, el cual permite una mayor experiencia de conocer
           un lugar por completo y a plenitud.`,
           img: 'assets/img/th.png',
-          web: 'https://play.google.com/store/apps/details?id=com.jrdevsoft.tourismhelp', href: 'https://play.google.com/store/apps/details?id=com.jrdevsoft.tourismhelp' },
+          web: 'https://tourismhelp.up.railway.app/', href: 'https://tourismhelp.up.railway.app/' },
         { title: 'ResidentPay',
           desc: `Es una aplicación que se utiliza para gestionar los pagos de residentes
            de manera digital o personal, la cual permite a los residentes pagar sus cuotas,
            como expensas de condominio o alquiler, de forma segura y cómoda a través de sus
             teléfonos móviles,  tabletas o cualquier dispositivo.`,
           img: 'assets/img/resident.png',
-          web: 'https://play.google.com/store/apps/details?id=com.jrdevsoft.residentpay', href: 'https://play.google.com/store/apps/details?id=com.jrdevsoft.residentpay' },
+          web: 'https://residentpay.up.railway.app/', href: 'https://residentpay.up.railway.app/' },
       ] as Project[],
     },
 
