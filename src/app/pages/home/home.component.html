@@ -1,0 +1,183 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Portafolio: Jose Luis Rijo Rodriguez</ion-title>
+    <ion-buttons slot="end">
+          <ion-button routerLink="/">Inicio</ion-button>
+          @if (isAuth()) {
+            <ion-button routerLink="/messages" *ngIf="isAuth()">Mensajes
+              <ion-badge *ngIf="msgCount()>0" color="danger" class="msg-badge">
+              {{ msgCount() }}
+            </ion-badge>
+            </ion-button>
+            <ion-button (click)="logout()" *ngIf="isAuth()">Salir</ion-button>
+          }@else {
+            <ion-button routerLink="/login">Iniciar sesión</ion-button>
+          }
+        </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content #content [fullscreen]="true" class="light ion-padding">
+
+  <!-- HERO compacto -->
+  <section class="sec hero" id="inicio">
+    <ion-grid>
+      <ion-row class="ion-align-items-center">
+        <ion-col size="12" sizeMd="7">
+          <span class="eyebrow">{{ portfolio.hero.badge }}</span>
+          <h1 class="h1" [innerHTML]="portfolio.hero.titleHtml"></h1>
+          <p class="lead">{{ portfolio.hero.subtitle }}</p>
+
+          <div class="actions">
+            <ion-button size="default" (click)="go('contact')" shape="round" fill="solid" class="btn-primary">
+              {{ portfolio.hero.cta.label }}
+            </ion-button>
+          </div>
+        </ion-col>
+
+        <ion-col size="12" sizeMd="5">
+          <div class="hero-art">
+            <img src="assets/logo1.jpg" width="500px" alt="Ilustración de asistente virtual" />
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+  <!-- QUIÉN SOY -->
+  <section class="sec" id="quien-soy">
+    <ion-grid>
+      <ion-row class="cards">
+      <ion-col size="4" sizeMd="4" >
+      <div class="section-head"  >
+        <h2 class="h2">{{ portfolio.skills.title }}</h2>
+      </div>
+      <div *ngFor="let h of portfolio.skills.subtitle">
+        <p class="muted">{{  h.hab }}</p>
+      </div>
+      </ion-col>
+       <ion-col size="4" sizeMd="4">
+          <div class="card stat">
+            <h3 class="h2">Flayer - JRdevsoft</h3>
+            <img src="assets/flayer.png" alt="Años de experiencia" />
+          </div>
+        </ion-col>
+        <ion-col size="4" sizeMd="4">
+          <div class="card">
+            <h3 class="h2">Herramientas</h3>
+            <div class="chips">
+              <span class="chip" *ngFor="let t of portfolio.about.tools">{{ t }}</span>
+            </div>
+            <div class="tools">
+                  <img src="assets/tools.png" width="300px" alt="Herramientas" />
+              </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="sec bord" id="servicios">
+    <ion-grid>
+      <div class="section-head">
+        <h2 class="h2">{{ portfolio.services.title }}</h2>
+      </div>
+      <ion-row class="cards">
+        <ion-col size="12" sizeMd="6" *ngFor="let srv of portfolio.services.items">
+          <div class="card1">
+            <h3 class="h3 title">{{ srv.title }}</h3>
+            <p class="muted">{{ srv.desc1 }}</p>
+            <p class="muted">{{ srv.desc2 }}</p>
+            <p class="muted">{{ srv.desc3 }}</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="sec" id="proyectos">
+    <ion-grid>
+      <div class="section-head">
+        <h2 class="h2">{{ portfolio.projects.title }}</h2>
+      </div>
+      <ion-row class="cards">
+        <ion-col size="12" sizeMd="4" *ngFor="let p of portfolio.projects.items" >
+          <div class="card project">
+            <img src={{p.img}} alt="{{ p.title }}" class="img-rounded" />
+            <h4 class="h2">{{ p.title }}</h4>
+            <p class="muted">{{ p.desc }}</p>
+            <a class="h4" [href]="p.href">{{ p.web }}</a>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="sec" id="contact">
+    <ion-grid>
+      <div class="section-head">
+        <h2 class="h2">{{ portfolio.contact.title }}</h2>
+        <p class="muted">{{ portfolio.contact.subtitle }}</p>
+      </div>
+
+      <ion-row class="cards">
+        <ion-col size="12" sizeMd="6">
+          <div class="card2">
+            <form [formGroup]="form" (ngSubmit)="submit()">
+              <ion-list lines="none" class="form">
+                <ion-item>
+                  <ion-label position="floating">Nombre completo</ion-label>
+                  <ion-input formControlName="full_name"></ion-input>
+                </ion-item>
+                <ion-text color="danger" *ngIf="f.full_name.touched && f.full_name.invalid">
+                  Debe tener al menos 3 caracteres.
+                </ion-text>
+
+                <ion-item>
+                  <ion-label position="floating">Correo</ion-label>
+                  <ion-input type="email" formControlName="email"></ion-input>
+                </ion-item>
+                <ion-text color="danger" *ngIf="f.email.touched && f.email.invalid">
+                  Ingresa un correo válido.
+                </ion-text>
+
+                <ion-item>
+                  <ion-label position="floating">Teléfono (opcional)</ion-label>
+                  <ion-input formControlName="phone"></ion-input>
+                </ion-item>
+
+                <ion-item class="message">
+                  <ion-label position="stacked">Mensaje</ion-label>
+                  <ion-textarea formControlName="message" rows="6"></ion-textarea>
+                </ion-item>
+                <ion-text color="danger" *ngIf="f.message.touched && f.message.invalid">
+                  Cuéntame al menos en 10 caracteres.
+                </ion-text>
+
+                <div class="form-actions">
+                  <ion-button expand="block" type="submit" [disabled]="loading()" class="btn-primary">
+                    <ion-spinner *ngIf="loading()"></ion-spinner>
+                    <span *ngIf="!loading()">Enviar</span>
+                  </ion-button>
+                </div>
+              </ion-list>
+            </form>
+          </div>
+        </ion-col>
+
+        <ion-col size="12" sizeMd="6">
+          <div class="card">
+            <h4 class="h2">Vías de contacto</h4>
+            <a class="contact-line" *ngFor="let c of portfolio.contact.channels" [href]="c.href">
+              {{ c.label }}
+            </a>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+</ion-content>

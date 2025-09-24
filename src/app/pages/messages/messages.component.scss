@@ -1,0 +1,17 @@
+.light { --bg: #021a32; --fg:#0f172a; --border:#e2e8f0; --card:#fff; --primary:#2563eb; }
+.messages { background: var(--bg); color: var(--fg); }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+  box-shadow: 0 8px 18px rgba(15,23,42,.05); margin-bottom: 14px;
+}
+.title { font-size: 20px; font-weight: 800; margin: 6px 0 10px; color: #0f172a; }
+.subtitle { font-size: px; font-weight: 700; margin: 14px 0; color: #111827; }
+.field {  --background: var(--card); --color: var(--fg); --placeholder-color: var(--border); border-radius: 8px; margin-bottom: 12px; }
+.btn-primary { --background: var(--primary); --color:#fff; --border-radius: 999px; }
+
+.item .meta .name { font-weight: 700; color: #000; }
+.item .meta .small { color:#475569; font-size: 13px; }
+.item .meta .date { color:#64748b; font-size: 12px; margin-top: 4px; }
+.item .msg { margin: 10px 0 12px; color:#111827; }
+.item .actions { display:flex; gap:10px; align-items:center;  }
+.ghost { font-size: 13px; color: var(--primary); text-decoration: none; }

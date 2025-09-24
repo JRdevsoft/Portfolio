@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mensajeria</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="messages light ion-padding" [fullscreen]="true">
+  <ion-grid>
+
+    <!-- Responder -->
+    <ion-row>
+      <ion-col size="12" sizeMd="8" sizeLg="6">
+        <div class="card">
+          <h2 class="title">Responder contacto</h2>
+          <form [formGroup]="form" (ngSubmit)="send()">
+            <ion-item class="field">
+              <ion-label position="floating">Para</ion-label>
+              <ion-input type="email" formControlName="to"></ion-input>
+            </ion-item>
+
+            <ion-item class="field">
+              <ion-label position="floating">Asunto</ion-label>
+              <ion-input formControlName="subject"></ion-input>
+            </ion-item>
+
+            <ion-item class="field">
+              <ion-label position="stacked">Mensaje</ion-label>
+              <ion-textarea rows="8" formControlName="body"></ion-textarea>
+            </ion-item>
+
+            <ion-button expand="block" type="submit" [disabled]="sending() || form.invalid" class="btn-primary ion-margin-top">
+              <span *ngIf="!sending()">Enviar respuesta</span>
+              <span *ngIf="sending()">Enviando…</span>
+            </ion-button>
+          </form>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <!-- Lista de mensajes -->
+    <ion-row>
+      <ion-col size="12">
+        <h3 class="subtitle">Bandeja de entrada</h3>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="cards">
+      <ion-col size="12" sizeMd="6" sizeLg="4" *ngFor="let r of rows()">
+        <div class="card item">
+          <div class="meta">
+            <div class="name">{{ r.full_name }}</div>
+            <div class="small">{{ r.email }} <span *ngIf="r.phone">· {{ r.phone }}</span></div>
+            <div class="date">{{ r.created_at | date:'short' }}</div>
+          </div>
+          <p class="msg">{{ r.message }}</p>
+
+          <div class="actions">
+            <ion-button size="small" fill="outline" (click)="pick(r)">Responder</ion-button>
+            <a [href]="'mailto:'+r.email" class="ghost">Abrir en correo</a>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+</ion-content>

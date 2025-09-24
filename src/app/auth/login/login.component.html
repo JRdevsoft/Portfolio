@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Login</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="login light ion-padding" [fullscreen]="true">
+  <ion-grid class="fondo">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" sizeMd="6" sizeLg="4">
+        <div class="card">
+          <img src="assets/logo1.jpg" width="300px" alt="">
+          <h1 class="title">Iniciar sesión</h1>
+          <form [formGroup]="form" (ngSubmit)="submit()">
+            <ion-item class="field">
+              <ion-label position="floating">Correo</ion-label>
+              <ion-input type="email" formControlName="email"></ion-input>
+            </ion-item>
+            <ion-text color="danger" *ngIf="f.email.touched && f.email.invalid">Correo inválido</ion-text>
+
+            <ion-item class="field">
+              <ion-label position="floating">Contraseña</ion-label>
+              <ion-input type="password" formControlName="password"></ion-input>
+            </ion-item>
+            <ion-text color="danger" *ngIf="f.password.touched && f.password.invalid">Mínimo 6 caracteres</ion-text>
+
+            <ion-button expand="block" type="submit" [disabled]="loading() || form.invalid" class="btn-primary ion-margin-top">
+              <ion-spinner *ngIf="loading()"></ion-spinner>
+              @if (!loading()) {
+              <span>Entrar</span>
+              }
+            </ion-button>
+          </form>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
